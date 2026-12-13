@@ -122,3 +122,5 @@ header:has(.mode-switch[hidden]){grid-template-columns:auto minmax(0,1fr)}header
 .geo-panel{border:1px solid #dce6e8;border-radius:10px;overflow:hidden;background:#f4f8fa}.geo-map{display:block;width:100%;height:auto}.geo-map a{cursor:pointer}.geo-map a:hover circle,.geo-map a:focus circle{fill:#c4383b}.geo-inset-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:#168064;margin:14px 0 6px}.home-world .world-legend{margin-top:12px}
 
 .geo-static{display:block;width:100%;height:auto;object-fit:contain}
+
+.book-cover{margin:12px 0}.book-cover img{display:block;width:100%;max-width:360px;height:auto;border:1px solid #e5e0d5;border-radius:6px}.bento-4 .bento-visual img{object-fit:contain;background:#f8f1e4}
