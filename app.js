@@ -31,7 +31,7 @@ const displayNames={'seed-2':'Our Town, Cupang!','seed-3':'Creation Math Adventu
 const titleOf=x=>{if(x.id==='seed-9')return '유아교육과 섬김경건회 뮤지컬 「다시 집으로」';const original={'seed-2':'우리 동네, 쿠팡!','seed-3':'유아 수학교육 프로그램','seed-4':'장애아동 가족 참여 워크숍'};return x.title===original[x.id]?displayNames[x.id]:x.title};
 
 const evidenceMap={
-'seed-2':{label:'8차시 지역사회 연계 수업',facts:['8차시 프로젝트 수업','실물카드 22장'],outputs:[['교육과정','8차시 우리 동네 프로젝트 수업'],['교육용 게임','Our Town Game! · Find the Way!'],['그림책','실물 빅북 · 디지털 오디오북'],['교재교구','지역사회 실물카드 22장 · 퍼즐'],['교육 영상','Our Town, Cupang! 뮤직비디오'],['워크시트','매칭 · 미로 · 패턴 · 컬러링북']]},
+'seed-2':{label:'8차시 지역사회 연계 수업',facts:['8차시 프로젝트 수업'],outputs:[['교육과정','8차시 우리 동네 프로젝트 수업'],['교육용 게임','Our Town Game! · Find the Way!'],['그림책','실물 빅북 · 디지털 오디오북'],['교재교구','지역사회 장소·직업 카드 및 퍼즐'],['교육 영상','Our Town, Cupang! 뮤직비디오'],['워크시트','매칭 · 미로 · 패턴 · 컬러링북']]},
 'seed-3':{label:'유아용 태블릿 게임 개발',facts:['7일 구성','14개 미니게임 설계'],outputs:[['수학 게임','Creation Math Adventure'],['교육 설계','숫자 · 수량 · 비교 · 규칙'],['사용자 경험','유아 친화 시각 신호 · 힌트'],['다국어','한국어 · 영어 · 타갈로그어']]},
 'seed-4':{label:'부모·유아 참여 워크숍 기획',outputs:[['함께하는 놀이','스카프 · 파라슈트'],['부모 프로그램','A Time for Me'],['소원팔찌','A Little Wish'],['가정 연계 자료','Home Play Guidebook: One Scarf, Many Ways to Play']]},
 'seed-8':{label:'뮤지컬 동극 기획·촬영',outputs:[['오프닝','여름성경학교 오프닝 동극'],['뮤지컬','1·2·3과 뮤지컬 동극']]},
