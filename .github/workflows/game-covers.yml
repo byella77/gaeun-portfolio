@@ -1,0 +1,28 @@
+name: Capture game start screens
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/capture-game-covers.mjs'
+      - '.github/workflows/game-covers.yml'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/capture-game-covers.mjs
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq webp
+          for f in assets/game-covers/*.png; do cwebp -quiet -q 88 "$f" -o "${f%.png}.webp"; rm "$f"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/game-covers
+          if ! git diff --cached --quiet; then git commit -m "Capture actual game start screens"; git push; fi
