@@ -1,0 +1,18 @@
+/* V2.17 recruiter-first motion layer. No external libraries; reduced-motion friendly. */
+:root{--pf-motion-ease:cubic-bezier(.22,.61,.36,1)}
+.pf-review .pf-hiring-feature .pf-hiring-media{isolation:isolate;background:linear-gradient(145deg,#eaf1fc,#dce7f8);border:1px solid #d2dfef;box-shadow:inset 0 1px 0 #fff9,0 5px 12px #17396714}
+.pf-review .pf-hiring-feature .pf-hiring-media img{filter:drop-shadow(0 4px 5px #2a4d7922);padding:7px}
+.pf-review .pf-motion-card{transform-origin:center center;transition:transform .26s var(--pf-motion-ease),box-shadow .26s var(--pf-motion-ease),border-color .2s ease;backface-visibility:hidden}
+.pf-review .pf-motion-card.pf-motion-tilting{transform:perspective(1000px) rotateX(var(--pf-rx,0deg)) rotateY(var(--pf-ry,0deg)) translateY(-3px);box-shadow:0 13px 27px #21467822;position:relative;z-index:2;transition:transform .12s ease-out,box-shadow .2s}
+.pf-review .pf-motion-card:not(.pf-motion-tilting){transform:perspective(1000px) rotateX(0deg) rotateY(0deg)}
+.pf-review .pf-motion-enter{animation:pf-motion-enter .52s var(--pf-motion-ease) both;animation-delay:var(--pf-enter-delay,0ms)}
+@keyframes pf-motion-enter{from{opacity:.35;transform:perspective(1100px) translateY(15px) rotateX(7deg) scale(.985)}to{opacity:1;transform:perspective(1100px) translateY(0) rotateX(0deg) scale(1)}}
+.pf-review .pf-motion-card.pf-motion-tilting.pf-motion-enter{animation:none}
+@media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+ .pf-review .pf-motion-card:active{transform:perspective(900px) translateZ(-7px) scale(.985);transition:transform .12s ease-out}
+ .pf-review .pf-hiring-feature .pf-hiring-media{box-shadow:0 4px 0 #d3e0f1,0 7px 13px #244b8319}
+}
+@media(prefers-reduced-motion:reduce){
+ .pf-review .pf-motion-card,.pf-review .pf-motion-card.pf-motion-tilting,.pf-review .pf-motion-enter{animation:none!important;transform:none!important;transition:none!important}
+}
+@media print{.pf-review .pf-motion-card,.pf-review .pf-motion-enter{animation:none!important;transform:none!important;box-shadow:none!important}}
